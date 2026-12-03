@@ -80,6 +80,4 @@ def test_validate_priority_rejects_unknown_values(priority):
 
 
 def test_valid_priorities_match_gate_thresholds():
-    # Every priority a case can be created with must have its own gate
-    # threshold, so none of them falls through to the unknown-priority default.
     assert VALID_PRIORITIES == frozenset(DEFAULT_THRESHOLDS)

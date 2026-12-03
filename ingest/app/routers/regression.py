@@ -51,7 +51,6 @@ async def register_case(
     a malformed `entrypoint` or unknown `priority`; 404 if the run doesn't
     exist; 409 if not classified yet; 503 if no Sonnet/NIM key is configured.
     """
-    # Checked before the run lookup and rate limiter so a typo costs nothing.
     try:
         validate_priority(body.priority)
     except InvalidPriorityError as exc:

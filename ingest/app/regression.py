@@ -36,15 +36,10 @@ VALID_PRIORITIES = frozenset({"P0", "P1", "P2"})
 
 
 class InvalidPriorityError(ValueError):
-    """Raised by `validate_priority()` for a priority outside `VALID_PRIORITIES`."""
+    pass
 
 
 def validate_priority(priority: str) -> None:
-    """Reject a priority the CI gate has no threshold for.
-
-    An unknown value (a typo like `"p1"`) would otherwise reach the gate's
-    unknown-priority fallback and silently change whether the case blocks.
-    """
     if priority not in VALID_PRIORITIES:
         raise InvalidPriorityError(
             f"'{priority}' is not a valid priority (one of {sorted(VALID_PRIORITIES)})"

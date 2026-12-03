@@ -214,7 +214,6 @@ async def test_capture_production_malformed_entrypoint(client):
 
 
 async def test_capture_production_rejects_unknown_priority(client):
-    # Real create_case_from_capture(), no monkeypatching.
     resp = await client.post(
         "/v1/regression-cases/capture-production",
         json={"entrypoint": "mod.path:fn", "priority": "P3"},
